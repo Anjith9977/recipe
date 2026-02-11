@@ -1,0 +1,83 @@
+<div class="container-fluid">
+  <div class="row min-vh-100">
+
+      <div class="col-12 col-lg-3 p-0">
+
+      <div class="sidebar-wrapper">
+        <app-sidebar></app-sidebar>
+      </div>
+      
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-12 col-lg-9 p-4">
+
+      
+      
+        <h1 class="text-danger mb-3">Recipe List</h1>
+
+       
+   
+
+      <!-- Search -->
+      <div class= " d-flex justify-content-between align-items-center mb-3 ">
+
+  <button class="btn btn-info" routerLink="/admin/add-recipe">
+          Add Recipe
+        </button>
+
+        <input
+          [(ngModel)]="searchkey"
+          type="text"
+          placeholder="Search by recipe name"
+          class="form-control w-50"
+        >
+
+       
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>SI.NO</th>
+              <th>Recipe Name</th>
+              <th>Image</th>
+              <th>Cuisine</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (rec of recipeList | search: searchkey; track $index; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td>{{ rec.name }}</td>
+                <td>
+                  <img [src]="rec.image" width="80" class="rounded">
+                </td>
+                <td>{{ rec.cuisine }}</td>
+                <td>
+                  <button
+                    class="btn btn-success"
+                     [routerLink]="['/admin/edit-recipe', rec._id]"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
+
+                  <button
+                    class="btn btn-danger ms-2"
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

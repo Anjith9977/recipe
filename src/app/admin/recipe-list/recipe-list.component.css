@@ -1,0 +1,7 @@
+.sidebar-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #198754; /* match sidebar green */
+}

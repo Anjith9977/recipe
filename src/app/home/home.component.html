@@ -1,0 +1,107 @@
+<app-header></app-header>
+
+<div class="container">
+    <div class="row p-5 align-items-center" style="background-color: green;">
+
+
+        <div class="col-lg-6 d-flex justify-content-center align-items-center text-center">
+            <div class="text-light">
+                <h1>
+                    The <span class="text-warning">Easiest</span> Way<br>
+                    To Make Your <br>
+                    <span class="text-warning">Favourite</span> Meal
+                </h1>
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 text-center ">
+            <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?cs=srgb&dl=pexels-ash-craig-122861-376464.jpg&fm=jpg"
+                class="img-fluid border rounded" alt="">
+        </div>
+
+    </div>
+
+    <div class="container mt-2">
+        <h1>Popular Recipes Of The Week</h1>
+        <p>Our Most Popular recipes of the week</p>
+
+        <div class="row g-0">
+
+
+            @for (recipe of allRecipe; track $index) {
+                  <div class="col-lg-4 d-flex flex-column align-items-center text-center ">
+                <img [src]="recipe.image"
+                    class="recipe-img" alt="Pan Cake" />
+                <h4 class="mt-3">{{recipe.name}}</h4>
+            </div>
+            }
+
+        </div>
+    </div>
+
+
+    <div class="container bg-container d-flex justify-content-end align-items-center p-4">
+
+
+        <div class="bg-light m-3 p-4 text-dark text-center rounded" style="width:300px; height:300px;">
+            <h4>Delicious Recipes</h4>
+            <p>Discover easy, tasty meals made for everyone.</p>
+        </div>
+
+    </div>
+
+    <div class="container mt-4">
+
+        <div class="row" style="height: 350px; background-color: green;">
+
+            <div class="col-lg-6" style="margin-top: -50px;">
+
+                <img style="width: 550px;" src="/image.png" alt="">
+
+            </div>
+
+            <div class="col-lg-6 text-light d-flex align-items-center flex-column">
+                <div class="col-lg-6 text-light d-flex text-center align-items-center flex-column"
+                    style="margin-top: 80px;">
+                    <h1 class="text-start">DownloadApp</h1>
+                    <h6 class="text-start" style="max-width: 420px; letter-spacing: 1px; line-height: 25px;">Download
+                        the
+                        app from App Store <br>or Google Play for better<br>experience</h6>
+                </div>
+
+                <div class="d-flex gap-3 mt-3">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                        alt="Download on App Store" style="height: 45px;" />
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Get it on Google Play" style="height: 45px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h1 class="text-center mt-5">Client Testmonials</h1>
+        <div class="marquee-container">
+            <div class="marquee-track">
+
+                @for(feed of approvedFeed;track $index){
+
+                    <div class="card marquee-card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{feed.username}}</h5>
+                        <p class="card-text">{{feed.message}}.</p>
+                    </div>
+                </div>
+
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>

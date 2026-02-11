@@ -1,0 +1,71 @@
+<div class="container">
+  <div class="row">
+
+    <!-- Sidebar -->
+    @if (issidebarOpen) {
+      <div class="col-lg-3 p-0">
+        <app-sidebar></app-sidebar>
+      </div>
+    }
+
+    <!-- Main Content -->
+    <div [ngClass]="colWidth">
+      <div class="row g-3">
+
+        <!-- Navbar -->
+        <nav class="navbar bg-warning">
+          <div class="container-fluid">
+
+            <button
+              (click)="menubtnClick()"
+              class="navbar-toggler text-light"
+              type="button">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <h2 class="text-light mb-0">Welcome to Admin Dashboard</h2>
+
+            <div class="dropdown ms-auto m-2">
+              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-user"></i>
+              </button>
+              <ul class="dropdown-menu">
+                <li>
+                  <a (click)="logout()" class="dropdown-item" routerLink="/login">Logout</a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </nav>
+
+        <!-- Cards -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card bg-danger text-center p-3">
+            <p>Users</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card bg-warning text-center p-3">
+            <p>Users</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card bg-info text-center p-3">
+            <p>Users</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card bg-primary text-center p-3">
+            <p>Users</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>  

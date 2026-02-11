@@ -1,0 +1,80 @@
+<div class="">
+  <div class="row">
+
+
+    <div class="col-lg-3 ">
+      <app-sidebar></app-sidebar>
+    </div>
+
+
+    <div class="col-lg-9 p-4">
+
+      <h1 class="text-danger mb-4">Feedback List</h1>
+
+      
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+
+            <tr>
+              <th>SI.NO</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Review</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for(feed of feedbackList ;track $index; let i=$index){
+
+            <tr>
+              <td>{{i+1}}</td>
+              <td>{{feed.name}}</td>
+              <td>{{feed.email}}</td>
+              <td>{{feed.message}}</td>
+
+
+              <td>
+                @if(feed.status=='pending'){
+                <button (click)="updateFeedback(feed.id,'Approved')" class="btn  btn-success">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                <button (click)="updateFeedback(feed.id,'Rejected')" class="btn  btn-danger ms-2">
+                  <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+                }
+                @else if (feed.status == 'Approved') {
+                   <button (click)="updateFeedback(feed.id,'Approved')" class="btn  btn-success">
+                  Approved
+                </button>
+                }
+                @else {
+                  <button (click)="updateFeedback(feed.id,'Approved')" class="btn  btn-success">
+                  Rejected
+                </button>
+                }
+              </td>
+            </tr>
+
+
+            }
+
+
+
+
+
+
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>

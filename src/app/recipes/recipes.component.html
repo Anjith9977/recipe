@@ -1,0 +1,81 @@
+<app-header></app-header>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-3">
+            <h1 class="mt-5" style="letter-spacing: 2px;">Filter</h1>
+            <div class="d-flex flex-column">
+                <a class="mb-2" style="text-decoration: none;color: black;" role="button" data-bs-toggle="collapse"
+                    data-bs-target=".multi-collapse" aria-expanded="false"
+                    aria-controls="multiCollapseExample1 multiCollapseExample2">All</a>
+                <p class="d-inline-flex gap-1">
+                    <a style="text-decoration: none;color: black;" data-bs-toggle="collapse"
+                        href="#multiCollapseExample1" role="button" aria-expanded="false"
+                        aria-controls="multiCollapseExample1">Cusine Type <i class="fa-solid fa-angle-down"></i></a>
+                </p>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="collapse multi-collapse" id="multiCollapseExample1">
+                            <div class="card card-body">
+                                @for (cuisine of cuisineArray; track $index) {
+                                <button (click)="filteringTypes('cuisine',cuisine)" class="btn">{{cuisine}}</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a style="text-decoration: none;color: black;" role="button" data-bs-toggle="collapse"
+                    data-bs-target="#multiCollapseExample2" aria-expanded="false"
+                    aria-controls="multiCollapseExample2">Meal Type <i class="fa-solid fa-angle-down"></i></a>
+
+
+                <div class="row">
+                    <div class="col-6">
+                        <div class="collapse multi-collapse" id="multiCollapseExample2">
+                            <div class="card card-body">
+
+                                @for (meal of mealArray; track $index) {
+                                <button (click)="filteringTypes('mealType',meal)" class="btn">{{meal}}</button>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9">
+
+            <h1 class="mt-5">All Recipes</h1>
+            <!-- search -->
+            <div class="form-floating mb-3">
+                <input [(ngModel)]="searchKey" type="text" class="form-control" id="floatingInput"
+                    placeholder="Search" />
+                <label for="floatingInput">Search</label>
+            </div>
+            <!-- display -->
+            <div class="row gap-5 d-flex">
+                @for (recipe of allRecipe | search : searchKey | paginate: { itemsPerPage: 6, currentPage: p }; track
+                $index) {
+
+                <div class="card mt-5 mb-5" style="width: 18rem;">
+                    <img (click)="viewRecipe(recipe._id)" [src]="recipe.image" class="card-img-top" alt="...">
+                    <div class="card-body mt-2">
+                        <h5 class="card-title">{{recipe.name}}</h5>
+                        <h5 class="card-text">cuisine: {{recipe.cuisine}}</h5>
+                    </div>
+                </div>
+
+                }
+                @if((allRecipe | search:searchKey).length==0){
+                <h1 class="text-danger">No Recipe Found...</h1>
+                }
+            </div>
+            <div class="text-center my-3">
+                <pagination-controls (pageChange)="p = $event"></pagination-controls>
+            </div>
+
+        </div>
+    </div>
+</div>

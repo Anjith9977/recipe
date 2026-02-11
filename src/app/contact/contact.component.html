@@ -1,0 +1,86 @@
+<app-header></app-header>
+
+
+<div class="container text-center text-light" style="background-color: green;">
+    <h1>Contact Us</h1>
+    <P class="justify-content p-5">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deleniti fuga laboriosam non
+        dolorum labore tempora quaerat, soluta, incidunt modi animi, enim temporibus quod. Saepe, id quos laudantium
+        molestiae eligendi praesentium.
+        Ducimus laudantium totam dolorum id eligendi nostrum incidunt, molestias sed impedit blanditiis aliquam iure
+        minus temporibus magnam expedita illo. Est, doloremque itaque tenetur numquam similique praesentium. Blanditiis
+        voluptates fugiat mollitia?
+        Deleniti asperiores accusantium error distinctio sunt quia saepe nam quisquam amet tempore repellat quibusdam
+        nostrum molestiae, voluptate numquam quas! Corporis, nemo! Qui quos quod modi eaque saepe placeat, amet libero.
+    </P>
+</div>
+
+<div class="container border">
+
+    <div class="row p-2">
+        <div class=" col-lg-6 ms-auto  rounded">
+            <h3>Get In Touch</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, praesentium quidem nemo sint, reprehenderit
+                neque autem recusandae tempora harum quia delectus iste nihil, quaerat et accusantium suscipit
+                cupiditate voluptate consectetur.
+                Magnam ipsam vel ad veniam reiciendis architecto voluptas nisi obcaecati iste asperiores aliquam, optio
+                provident molestiae. Numquam unde praesentium, illo tempore et quos dolorum cupiditate voluptate, rerum
+                aperiam maxime a.</p>
+            <h4><i class="fa-solid fa-location-crosshairs text-success"></i>Address</h4>
+            <p class="ps-4">NYC 4567,PO Berlin</p>
+            <h4> <i class="fa-solid fa-mobile text-success"></i>Phone</h4>
+            <p class="ps-4">9098734215</p>
+            <h4> <i class="fa-solid fa-message text-success"></i>E Mail</h4>
+            <p class="ps-4">xyzgmail.com</p>
+
+            <div class="mt-2">
+                <h4 class="fw-bold">Follow Us</h4>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </span>
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-twitter"></i>
+                    </span>
+
+                    <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:40px; height:40px;">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+
+                </div>
+            </div>
+
+        </div>
+
+        <form [formGroup]="testimonyForm" (ngSubmit)="addfeedback()" class=" col-lg-4 ms-auto border rounded shadow p-3 d-flex flex-column gap-1">
+            <h2 class="mt-3">Client Testimony</h2>
+            <input formControlName="username" type="text" placeholder="Name" class="form-control">
+            @if(testimonyForm.get('username')?.errors&&testimonyForm.get('username')?.touched){
+                <p class="text-danger fw-bold mt-1">Invalid Name</p>
+            }
+            <input formControlName="email" type="text" placeholder="E Mail"  class="form-control">
+             @if(testimonyForm.get('email')?.errors&&testimonyForm.get('email')?.touched){
+                <p class="text-danger fw-bold mt-1">Invalid email</p>
+            }
+             <textarea formControlName="description" placeholder="Message" name="" class="form-control"></textarea>
+              @if(testimonyForm.get('description')?.errors&&testimonyForm.get('description')?.touched){
+                <p class="text-danger fw-bold mt-1">Invalid Name</p>
+            }
+            <p class="mt-2 justify-content">
+                By Submitting,your agreeing the terms and conditions of our
+                website.We may use your details in our site
+            </p>
+            <button class="btn bg-success text-light ms-auto">Submit</button>
+        </form>
+    </div>
+</div>

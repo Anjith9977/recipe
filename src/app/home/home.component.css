@@ -1,0 +1,56 @@
+.recipe-img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+
+
+}
+
+
+.bg-container {
+  background-image: url("https://img.freepik.com/free-photo/various-vegetables-black-table-with-space-message_1220-616.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  padding: 30px 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: marquee 20s linear infinite; 
+  will-change: transform;
+}
+
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-card {
+  width: 18rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+
+.marquee-card:hover {
+  transform: translateY(-6px);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

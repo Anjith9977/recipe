@@ -1,0 +1,27 @@
+<app-header></app-header>
+
+<div class="container">
+ <div class="row gap-5 d-flex">
+
+    @if(savedOnes.length>0){
+
+            @for (recipe of savedOnes; track $index) {
+         <div class="card mt-5 mb-5" style="width: 18rem;">
+                      <img (click)="viewRecipe(recipe.recipeId)" [src]="recipe.image"
+                          class="card-img-top" alt="...">
+                      <div class="card-body mt-2">
+                          <h5 class="card-title ">{{recipe.name}}</h5>
+                      </div>
+                      <button (click)="deleteRecipe(recipe._id)" type="button" class="btn btn-danger">Delete</button>
+                  </div>
+       }
+
+    }
+    @else{
+        <h1 class="text-danger" >NO SAVED RECIPES.......</h1>
+    }
+    
+ </div>
+
+
+</div>

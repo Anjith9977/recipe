@@ -1,0 +1,44 @@
+<div class="container-fluid">
+  <div class="row">
+
+  
+    <div class="col-lg-3 p-0">
+      <app-sidebar></app-sidebar>
+    </div>
+
+   
+    <div class="col-lg-9 p-4">
+
+      <h1 class="text-danger mb-4">User List</h1>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>SI.NO</th>
+              <th>Name</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+           
+                @for(user of allUsers ;track $index; let i=$index )
+                {
+                     <tr>
+                   <td>{{i+1}}</td>
+              <td>{{user.name}}</td>
+              <td>{{user.email}}</td>
+               </tr>
+                }
+           
+           
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>
